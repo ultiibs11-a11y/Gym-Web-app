@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Gym Checklist</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2e;--panel2:#1a2540;--line:#293653;--text:#eef3ff;--muted:#9aa8c2;--accent:#8bd5a5;--danger:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a2d);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(920px,100%);margin:auto;padding:32px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
+.eyebrow{color:var(--accent);font-size:.76rem;letter-spacing:.16em;font-weight:800}.title{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:7px 0}.sub{color:var(--muted);margin:8px 0 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:16px}.panel{background:rgba(19,27,46,.94);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px #0002}
+.panel h2{font-size:1.05rem;margin:0 0 14px}.progress-head{display:flex;justify-content:space-between;align-items:end;gap:12px}.percent{font-size:2.6rem;font-weight:800;letter-spacing:-.05em}.muted{color:var(--muted)}.track{height:10px;background:#27334b;border-radius:20px;overflow:hidden;margin:12px 0 8px}.fill{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}
+.items{margin-top:18px;display:grid;gap:9px}.item{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid transparent;border-radius:12px;padding:12px}.item.done{opacity:.62}.item input{width:19px;height:19px;accent-color:var(--accent);flex:none}.item-text{flex:1;min-width:0;overflow-wrap:anywhere}.item.done .item-text{text-decoration:line-through}.iconbtn{background:transparent;border:0;color:var(--muted);font-size:1.05rem;cursor:pointer;padding:4px 7px}.iconbtn:hover{color:var(--text)}
+.addrow{display:flex;gap:8px;margin-top:14px}.addrow input,.field input,.field select{min-width:0;width:100%;background:#0d1527;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}.btn{border:1px solid var(--line);border-radius:10px;background:#23314c;color:var(--text);padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}.btn.primary{background:var(--accent);color:#102017;border-color:var(--accent)}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel2);padding:13px;border-radius:12px}.stat strong{display:block;font-size:1.65rem}.stat span{font-size:.82rem;color:var(--muted)}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:.88rem;color:var(--muted)}.days{display:flex;flex-wrap:wrap;gap:7px}.day{position:relative}.day input{position:absolute;opacity:0}.day span{display:block;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--muted);cursor:pointer}.day input:checked+span{background:#294637;border-color:var(--accent);color:#dff9e7}
+.note{font-size:.82rem;color:var(--muted);margin:12px 0 0}.section{margin-top:16px}.history{display:grid;gap:8px;max-height:210px;overflow:auto}.history-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}.empty{color:var(--muted);font-size:.9rem;padding:8px 0}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#e5f7eb;color:#102017;padding:11px 16px;border-radius:12px;box-shadow:0 8px 30px #0005;display:none;max-width:90vw;text-align:center;font-weight:650}
+footer{color:var(--muted);font-size:.8rem;margin-top:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.pill{white-space:normal}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div><div class="eyebrow">DEIN TRAININGS-CHECK</div><h1 class="title">Gym Checklist</h1><p class="sub">Eine Liste. Ein Haken nach dem anderen.</p></div>
+  <div class="pill" id="dateLabel">Heute</div>
+</header>
+<div class="grid">
+<section class="panel">
+  <div class="progress-head"><div><div class="muted">Tagesfortschritt</div><div class="percent" id="percent">0 %</div></div><div class="muted" id="count">0 / 0 erledigt</div></div>
+  <div class="track"><div class="fill" id="bar"></div></div>
+  <div class="items" id="items"></div>
+  <form class="addrow" id="addForm"><input id="newItem" maxlength="120" placeholder="Neues Item hinzufügen …" aria-label="Neues Item"><button class="btn primary" type="submit">Hinzufügen</button></form>
+  <p class="note">Items kannst du jederzeit hinzufügen, umbenennen oder entfernen. Beim Abhaken aller Items wird der Durchlauf gespeichert und die Liste sofort geleert.</p>
+</section>
+<aside class="panel">
+  <h2>Statistiken</h2>
+  <div class="stats">
+    <div class="stat"><strong id="cycles">0</strong><span>Vollständige Durchläufe</span></div>
+    <div class="stat"><strong id="streak">0</strong><span>Aktuelle Tages-Serie</span></div>
+    <div class="stat"><strong id="total">0</strong><span>Erledigte Items gesamt</span></div>
+    <div class="stat"><strong id="activeDays">0</strong><span>Aktive Tage</span></div>
+  </div>
+  <div class="section"><h2>Letzte Aktivität</h2><div class="history" id="history"><div class="empty">Noch keine abgeschlossenen Durchläufe.</div></div></div>
+</aside>
+</div>
+<section class="panel section">
+  <h2>Reminder</h2>
+  <div class="field"><label for="reminderTime">Erinnerungszeit</label><input id="reminderTime" type="time" value="17:00"></div>
+  <div class="field"><label>Wochentage</label><div class="days" id="days">
+    <label class="day"><input type="checkbox" value="1" checked><span>Mo</span></label>
+    <label class="day"><input type="checkbox" value="2" checked><span>Di</span></label>
+    <label class="day"><input type="checkbox" value="3" checked><span>Mi</span></label>
+    <label class="day"><input type="checkbox" value="4" checked><span>Do</span></label>
+    <label class="day"><input type="checkbox" value="5" checked><span>Fr</span></label>
+    <label class="day"><input type="checkbox" value="6"><span>Sa</span></label>
+    <label class="day"><input type="checkbox" value="0"><span>So</span></label>
+  </div></div>
+  <button class="btn primary" id="saveReminder">Reminder speichern</button>
+  <button class="btn" id="enableNotifications">Benachrichtigungen erlauben</button>
+  <p class="note" id="reminderStatus">Reminder werden geprüft, solange diese Seite geöffnet ist. Browser-Benachrichtigungen benötigen deine Erlaubnis.</p>
+</section>
+<section class="panel section">
+  <h2>Reset & Daten</h2>
+  <p class="muted">Automatischer Tagesreset um 00:00 Uhr deutscher Zeit (Europe/Berlin). Wird die App um Mitternacht nicht geöffnet gehalten, erfolgt der Reset beim nächsten Öffnen. Ein vollständiger Durchlauf wird sofort archiviert und zurückgesetzt.</p>
+  <button class="btn" id="manualReset">Aktuelle Liste zurücksetzen</button>
+  <button class="btn" id="exportData">Daten exportieren</button>
+  <button class="btn" id="importData">Daten importieren</button>
+  <input id="importFile" type="file" accept="application/json" hidden>
+  <footer>Die Daten liegen lokal in diesem Browser. Für Nutzung auf mehreren Geräten wäre später eine Synchronisierung nötig.</footer>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const KEY='gym-checklist-v1';
+const defaultState={items:[],lastDate:null,cycles:[],daily:[],totalItems:0,reminder:{time:'17:00',days:[1,2,3,4,5],lastSent:null}};
+let state=load();
+function load(){try{return {...defaultState,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return structuredClone(defaultState)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function berlinDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function berlinDay(){return Number(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Berlin',weekday:'short'}).format(new Date()).replace('Sun','0').replace('Mon','1').replace('Tue','2').replace('Wed','3').replace('Thu','4').replace('Fri','5').replace('Sat','6'))}
+function berlinTime(){return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date())}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',2600)}
+function archiveDaily(date){const done=state.items.filter(x=>x.done).length;state.daily.push({date,done,total:state.items.length});if(state.daily.length>365)state.daily=state.daily.slice(-365)}
+function dailyResetIfNeeded(){const today=berlinDate();if(state.lastDate && state.lastDate!==today){archiveDaily(state.lastDate);state.items.forEach(x=>x.done=false);save()}state.lastDate=today;save()}
+function completeCycle(){const count=state.items.length;if(!count)return;state.cycles.unshift({at:new Date().toISOString(),date:berlinDate(),items:count});state.totalItems+=count;state.items.forEach(x=>x.done=false);save();render();toast('Durchlauf abgeschlossen und gespeichert. Checkliste zurückgesetzt.')}
+function render(){
+ const n=state.items.length,done=state.items.filter(x=>x.done).length,p=n?Math.round(done/n*100):0;
+ document.getElementById('percent').textContent=p+' %';document.getElementById('count').textContent=`${done} / ${n} erledigt`;document.getElementById('bar').style.width=p+'%';
+ document.getElementById('dateLabel').textContent=new Intl.DateTimeFormat('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'}).format(new Date());
+ const root=document.getElementById('items');root.innerHTML='';
+ if(!n)root.innerHTML='<div class="empty">Noch keine Items. Füge unten deine erste Aufgabe hinzu.</div>';
+ state.items.forEach(item=>{const row=document.createElement('div');row.className='item'+(item.done?' done':'');
+ const cb=document.createElement('input');cb.type='checkbox';cb.checked=item.done;cb.setAttribute('aria-label',item.text+' erledigt');cb.addEventListener('change',()=>{item.done=cb.checked;save();if(state.items.length&&state.items.every(x=>x.done)){completeCycle()}else render()});
+ const label=document.createElement('span');label.className='item-text';label.textContent=item.text;
+ const edit=document.createElement('button');edit.className='iconbtn';edit.textContent='Bearbeiten';edit.addEventListener('click',()=>{const v=prompt('Item bearbeiten:',item.text);if(v!==null&&v.trim()){item.text=v.trim();save();render()}});
+ const del=document.createElement('button');del.className='iconbtn';del.textContent='Entfernen';del.addEventListener('click',()=>{if(confirm('Dieses Item entfernen?')){state.items=state.items.filter(x=>x.id!==item.id);save();render()}});
+ row.append(cb,label,edit,del);root.append(row)});
+ document.getElementById('cycles').textContent=state.cycles.length;
+ document.getElementById('total').textContent=state.totalItems;
+ const dates=[...new Set(state.daily.map(x=>x.date).concat(state.cycles.map(x=>x.date)))];document.getElementById('activeDays').textContent=dates.length;
+ document.getElementById('streak').textContent=calcStreak();
+ const hist=document.getElementById('history');hist.innerHTML='';
+ if(!state.cycles.length)hist.innerHTML='<div class="empty">Noch keine abgeschlossenen Durchläufe.</div>';
+ state.cycles.slice(0,8).forEach(c=>{const d=document.createElement('div');d.className='history-row';const a=document.createElement('span');a.textContent=new Date(c.at).toLocaleString('de-DE');const b=document.createElement('strong');b.textContent=c.items+' Items';d.append(a,b);hist.append(d)});
+ document.getElementById('reminderTime').value=state.reminder.time;
+ document.querySelectorAll('#days input').forEach(x=>x.checked=state.reminder.days.includes(Number(x.value)));
+}
+function calcStreak(){const active=new Set(state.daily.filter(x=>x.done>0).map(x=>x.date).concat(state.cycles.map(x=>x.date)));const today=berlinDate();let d=new Date(today+'T12:00:00');if(!active.has(today))d.setDate(d.getDate()-1);let count=0;for(let i=0;i<366;i++){const key=d.toISOString().slice(0,10);if(!active.has(key))break;count++;d.setDate(d.getDate()-1)}return count}
+document.getElementById('addForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('newItem');const text=input.value.trim();if(!text)return;state.items.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),text,done:false});input.value='';save();render()});
+document.getElementById('saveReminder').addEventListener('click',()=>{state.reminder.time=document.getElementById('reminderTime').value||'17:00';state.reminder.days=[...document.querySelectorAll('#days input:checked')].map(x=>Number(x.value));save();toast('Reminder-Einstellungen gespeichert.')});
+document.getElementById('enableNotifications').addEventListener('click',async()=>{if(!('Notification'in window)){toast('Dieser Browser unterstützt keine Benachrichtigungen.');return}const p=await Notification.requestPermission();document.getElementById('reminderStatus').textContent=p==='granted'?'Benachrichtigungen aktiviert. Erinnerungen funktionieren, solange diese Seite geöffnet ist.':'Keine Berechtigung erteilt.'});
+function checkReminder(){const now=berlinDate()+' '+berlinTime();if(!state.reminder.days.includes(berlinDay())||berlinTime()<state.reminder.time||state.reminder.lastSent===now.slice(0,10))return;state.reminder.lastSent=now.slice(0,10);save();if('Notification'in window&&Notification.permission==='granted'&&state.items.length){new Notification('Gym Checklist',{body:'Deine Gym-Checkliste wartet auf dich.'})}else if(state.items.length)toast('Reminder: Deine Gym-Checkliste wartet auf dich.')}
+document.getElementById('manualReset').addEventListener('click',()=>{if(confirm('Alle Häkchen wirklich zurücksetzen?')){state.items.forEach(x=>x.done=false);save();render();toast('Checkliste zurückgesetzt.')}});
+document.getElementById('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gym-checklist-backup.json';a.click();URL.revokeObjectURL(a.href)});
+document.getElementById('importData').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.cycles))throw Error();state={...defaultState,...x};save();dailyResetIfNeeded();render();toast('Daten importiert.')}catch{toast('Datei konnte nicht importiert werden.')}e.target.value=''});
+dailyResetIfNeeded();render();checkReminder();setInterval(()=>{dailyResetIfNeeded();checkReminder()},30000);
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error)); }</script>
+</body></html>
