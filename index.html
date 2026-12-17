@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Gym Checklist</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#141f32;--panel2:#1b2a42;--line:#2b3b56;--text:#edf3ff;--muted:#a2b0c7;--green:#9be0ad;--blue:#8eb8ff;--red:#ff9b9b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#172945 0,#0b1220 58%);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(900px,100%);margin:auto;padding:28px 17px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.eyebrow{font-size:.72rem;letter-spacing:.18em;color:var(--green);font-weight:800}.title{font-size:clamp(2rem,7vw,3rem);line-height:1.05;margin:6px 0}.muted{color:var(--muted)}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:.8rem}
+.panel{background:linear-gradient(145deg,#17243a,#111b2c);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 15px 40px #0003}.panel h2{margin:0 0 8px;font-size:1.15rem}.sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}.progressline{height:9px;background:#293750;border-radius:20px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .2s}
+.list{display:grid;gap:9px}.item{display:flex;align-items:center;gap:12px;padding:13px;background:var(--panel2);border:1px solid transparent;border-radius:13px}.item.done{opacity:.62}.item.done .label{text-decoration:line-through}.item input{width:20px;height:20px;accent-color:var(--green);flex:none}.label{flex:1;overflow-wrap:anywhere}.hint{display:block;color:var(--muted);font-size:.8rem}.btn{border:1px solid var(--line);border-radius:12px;background:#243550;color:var(--text);padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}.btn.primary{background:var(--green);border-color:var(--green);color:#102017}.btn.blue{background:#29446b;border-color:#41628f}.btn.danger{background:#482a35;border-color:#714050}.btn:disabled{opacity:.4;cursor:not-allowed}.full{width:100%}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.center{text-align:center}.bigicon{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:#20354e;border:1px solid #3b5879;margin:18px auto;font-size:2rem}.exercise{padding:15px;background:var(--panel2);border:1px solid var(--line);border-radius:15px;margin-top:12px}.exercise h3{margin:0;font-size:1.05rem}.sets{display:grid;gap:8px;margin-top:12px}.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 11px;border-radius:10px;background:#111c2e}.set label{display:flex;gap:10px;align-items:center}.set input{width:19px;height:19px;accent-color:var(--green)}.timer{font-size:2.5rem;font-weight:800;letter-spacing:.03em;text-align:center;margin:10px 0}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:var(--panel2);border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.4rem}.stat span{color:var(--muted);font-size:.76rem}.hidden{display:none!important}.small{font-size:.82rem}.note{font-size:.82rem;color:var(--muted);margin:12px 0 0}.streak-panel{margin:0 0 16px}.streak-heading{gap:10px}.streak-flame{width:42px;height:42px;overflow:visible;fill:#536174;stroke:#7d8ba0;stroke-width:.8;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #0008);transition:filter .3s,transform .3s}.streak-flame .flame-core{fill:#8795a8;stroke:none;transition:fill .3s}.streak-flame.active{fill:url(#flameOuter);stroke:#ffe0a3;filter:drop-shadow(0 0 4px #ffb13b) drop-shadow(0 0 10px #ff7a1a) drop-shadow(0 0 19px #ff4d12);animation:flamePulse 1.8s ease-in-out infinite alternate}.streak-flame.active .flame-core{fill:#fff1b0}@keyframes flamePulse{from{transform:translateY(0) scale(1);filter:drop-shadow(0 0 4px #ffb13b) drop-shadow(0 0 10px #ff7a1a)}to{transform:translateY(-1px) scale(1.07);filter:drop-shadow(0 0 7px #ffd166) drop-shadow(0 0 16px #ff641c) drop-shadow(0 0 25px #ff3d0a)}}.streak-main{display:flex;align-items:baseline;gap:10px;margin:12px 0}.streak-main strong{font-size:2.5rem;line-height:1;color:#ffad61}.streak-main span{color:var(--muted);font-size:.9rem}.streak-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.day-chip{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 5px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.75rem}.day-chip b{color:var(--text);font-size:.78rem}.day-chip.done{border-color:#5b9c70;background:#19382b}.day-chip.done span{color:var(--green)}.day-chip.pending{border-color:#8a693b}.day-chip.pending span{color:#ffcb83}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e5f7eb;color:#102017;border-radius:12px;padding:11px 16px;display:none;max-width:90%;font-weight:700;z-index:5}
+@media(max-width:600px){main{padding-top:20px}.top{align-items:flex-start;flex-direction:column}.statgrid{grid-template-columns:repeat(3,1fr)}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">DEIN PERSÖNLICHER TRAININGSBEGLEITER</div><h1 class="title">GYM CHECKLIST</h1><div class="muted small" id="date"></div></div><div class="pill" id="phase">VORBEREITUNG</div></header>
+
+<section class="panel streak-panel" aria-label="Gym-Streak">
+ <div class="row between">
+  <div class="row streak-heading">
+   <svg id="streakFlame" class="streak-flame" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="flameOuter" x1="8" y1="36" x2="31" y2="3" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3d16"/><stop offset=".48" stop-color="#ff7a18"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><path d="M21 2.5c2.2 7.1-1.1 10.1-4.1 13.8-2.6 3.2-6.3 6.2-6.3 12a10.1 10.1 0 0 0 20.2 0c0-5.3-2.5-9.2-5.7-13.2.1 4.1-1.1 6.2-3.1 7.8C22.8 16 21.8 9.5 21 2.5Z"/><path class="flame-core" d="M20.2 22.2c2.2 2.1 3.5 4 3.5 6.2a3.7 3.7 0 1 1-7.4 0c0-2.3 1.5-4.4 3.9-6.2Z"/></svg>
+   <div><div class="eyebrow">GYM STREAK</div><div class="muted small">Dein Trainingsrhythmus</div></div>
+  </div>
+ </div>
+ <div class="streak-main"><strong id="streakCount">0</strong><span>Trainingstage</span></div>
+ <div class="streak-days" id="streakDays">
+  <div class="day-chip" data-day="1"><b>MO</b><span>—</span></div>
+  <div class="day-chip" data-day="3"><b>MI</b><span>—</span></div>
+  <div class="day-chip" data-day="5"><b>FR</b><span>—</span></div>
+  <div class="day-chip" data-day="6"><b>SA</b><span>—</span></div>
+  <div class="day-chip" data-day="0"><b>SO</b><span>—</span></div>
+ </div>
+ <p class="note" id="streakHint">Ziel: Montag, Mittwoch und zusätzlich Freitag, Samstag oder Sonntag.</p>
+</section>
+
+<section id="packPage" class="panel">
+  <h2>1. Packliste</h2><p class="sub">Erst alles vorbereiten und abhaken. Danach wird der Trainingsbereich freigeschaltet.</p>
+  <div class="row between"><strong id="packCount">0 / 8 erledigt</strong><span class="muted small" id="packPercent">0 %</span></div><div class="progressline"><div class="fill" id="packBar"></div></div>
+  <div class="list" id="packItems"></div>
+  <p class="note">Die Flasche soll laut deiner Angabe nicht aufgefüllt sein. AirPods sind optional und müssen nicht abgehakt werden.</p>
+  <button class="btn primary full" id="toLogin" disabled style="margin-top:16px">Weiter zum Einloggen</button>
+</section>
+
+<section id="loginPage" class="panel hidden center">
+  <div class="eyebrow">VORBEREITUNG ABGESCHLOSSEN</div><div class="bigicon">↪</div><h2>Bereit für dein Training?</h2><p class="sub">Dein Trainingsplan ist bereit. Starte deine Trainingseinheit, wenn du im Gym bist.</p>
+  <button class="btn primary full" id="loginBtn">EINLOGGEN</button>
+  <button class="btn full" id="backPack" style="margin-top:9px">Zurück zur Packliste</button>
+</section>
+
+<section id="trainingPage" class="hidden">
+  <section class="panel">
+    <div class="row between"><div><div class="eyebrow">TRAINING AKTIV</div><h2>Dein Trainingsplan</h2></div><button class="btn danger" id="logoutBtn" aria-label="Ausloggen">⏻ AUSLOGGEN</button></div>
+    <div class="statgrid"><div class="stat"><strong id="doneSets">0</strong><span>Sätze erledigt</span></div><div class="stat"><strong id="allSets">22</strong><span>Sätze insgesamt</span></div><div class="stat"><strong id="trainPercent">0 %</strong><span>Fortschritt</span></div></div>
+    <div class="progressline"><div class="fill" id="trainBar"></div></div>
+  </section>
+  <section class="panel" style="margin-top:14px">
+    <div class="eyebrow">SCHRITT 1</div><h2>Aufwärmen</h2><p class="sub">10 Minuten auf dem Laufband oder Fahrrad – wie auf deinem Trainingsplan notiert.</p>
+    <div class="timer" id="warmTimer">10:00</div><div class="row"><button class="btn primary" id="warmStart">10-Minuten-Timer starten</button><button class="btn" id="warmReset">Zurücksetzen</button></div><p class="note" id="warmStatus">Starte den Timer, wenn du mit dem Aufwärmen beginnst.</p>
+  </section>
+  <section class="panel" style="margin-top:14px"><div class="eyebrow">SCHRITT 2</div><h2>Krafttraining</h2><p class="sub">Hake jeden Satz ab, sobald du ihn abgeschlossen hast. Satzpause laut Plan: ungefähr 90 Sekunden.</p><div id="exerciseList"></div><p class="note">Weitere Hinweise aus deinem Plan: Kraftmessung regelmäßig. Nächster Termin zur KFA-Bestimmung in 6 Wochen.</p></section>
+  <section class="panel" style="margin-top:14px">
+    <div class="eyebrow">SCHRITT 3</div><h2>Nach dem Training</h2><label class="item"><input type="checkbox" id="shakeCheck"><span class="label">Eiweißshake-Check <span class="hint">Daran denken, deinen Shake nach dem Training zu prüfen.</span></span></label>
+    <p class="note" id="finishText">Wenn dein Training abgeschlossen ist, kannst du dich ausloggen.</p>
+    <button class="btn danger full" id="logoutBtn2" style="margin-top:12px">⏻ AUSLOGGEN</button>
+  </section>
+</section>
+<section id="goodbyePage" class="panel hidden center">
+  <div class="eyebrow">SESSION BEENDET</div><div class="bigicon">✓</div><h2>Training abgeschlossen</h2><p class="sub">Gut gemacht. Deine erledigten Sätze wurden gespeichert. Bis zum nächsten Training!</p>
+  <div class="statgrid"><div class="stat"><strong id="sessionDone">0</strong><span>Sätze erledigt</span></div><div class="stat"><strong id="sessionDate">–</strong><span>Datum</span></div><div class="stat"><strong id="sessionWarm">Nein</strong><span>Aufgewärmt</span></div></div>
+  <button class="btn primary full" id="finishBtn">Zur Packliste</button>
+</section>
+</main><div class="toast" id="toast"></div>
+<script>
+const KEY='gym-checklist-v4';
+const OLD_KEY='gym-checklist-v3';
+const LEGACY_KEY='gym-checklist-v2';
+const packDefaults=[
+ {id:'bottle',text:'Trinkflasche mitnehmen',detail:'Nicht auffüllen'},
+ {id:'chip',text:'Fitness-Chipband einpacken',detail:'Einlog-/Zugangsband'},
+ {id:'shirt',text:'Sport-T-Shirt anziehen'},
+ {id:'pants',text:'Sporthose anziehen'},
+ {id:'shoes',text:'Sportschuhe mitnehmen'},
+ {id:'towel',text:'Handtuch einpacken'},
+ {id:'airpods',text:'AirPods mitnehmen',detail:'Optional',optional:true},
+ {id:'phone',text:'Handy aufladen'}
+];
+const plan=[
+ {name:'Latzug',sets:3,reps:'15–20'},
+ {name:'Beinpresse',sets:3,reps:'15–20'},
+ {name:'Brustpresse',sets:3,reps:'15–20',note:'Ca. 90 Sekunden Satzpause'},
+ {name:'Beinbeuger',sets:3,reps:'15–20'},
+ {name:'Ruderzug',sets:3,reps:'15–20'},
+ {name:'Schulterpresse',sets:2,reps:'bis 20'},
+ {name:'Rückentrainer',sets:2,reps:'15–20'},
+ {name:'Bauchtrainer',sets:3,reps:'15–20'}
+];
+const oldPlanNames=['Latzug','Ruderzug','Brustpresse','Beinpresse','Beinbeuger','Schulterpresse','Rückentrainer','Bauchtrainer'];
+function fresh(){return {pack:packDefaults.map(x=>({...x,done:false})),sets:plan.map(x=>Array(x.sets).fill(false)),sessions:[],warmDone:false,shake:false,active:false}}
+function load(){
+ try{
+  const current=JSON.parse(localStorage.getItem(KEY));
+  if(current&&current.pack&&current.sets)return current;
+  const old=JSON.parse(localStorage.getItem(OLD_KEY))||JSON.parse(localStorage.getItem(LEGACY_KEY));
+  if(old&&old.pack&&old.sets){
+   const mapped=plan.map(ex=>{const idx=oldPlanNames.indexOf(ex.name);return Array.from({length:ex.sets},(_,j)=>!!(old.sets[idx]&&old.sets[idx][j]))});
+   return {...fresh(),...old,sets:mapped};
+  }
+  return fresh();
+ }catch{return fresh()}
+}
+let s=load(),timer=null,remaining=600;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2300)}
+function show(id){['packPage','loginPage','trainingPage','goodbyePage'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('phase').textContent=({packPage:'VORBEREITUNG',loginPage:'BEREIT',trainingPage:'TRAINING AKTIV',goodbyePage:'ABGESCHLOSSEN'})[id]}
+function dateText(){return new Intl.DateTimeFormat('de-DE',{dateStyle:'full',timeZone:'Europe/Berlin'}).format(new Date())}
+function renderPack(){
+ const root=$('packItems');root.innerHTML='';
+ s.pack.forEach(item=>{const row=document.createElement('label');row.className='item'+(item.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=item.done;cb.addEventListener('change',()=>{item.done=cb.checked;save();renderPack()});const txt=document.createElement('span');txt.className='label';txt.textContent=item.text;if(item.detail){const small=document.createElement('span');small.className='hint';small.textContent=item.detail;txt.append(small)}row.append(cb,txt);root.append(row)});
+ const required=s.pack.filter(x=>!x.optional),n=required.filter(x=>x.done).length,p=Math.round(n/required.length*100);$('packCount').textContent=`${n} / ${required.length} Pflichtpunkte erledigt`;$('packPercent').textContent=p+' %';$('packBar').style.width=p+'%';$('toLogin').disabled=n!==required.length;
+}
+function renderPlan(){
+ const root=$('exerciseList');root.innerHTML='';let done=0,total=0;
+ plan.forEach((ex,i)=>{const card=document.createElement('article');card.className='exercise';const head=document.createElement('div');head.className='row between';const h=document.createElement('h3');h.textContent=ex.name;const meta=document.createElement('span');meta.className='muted small';meta.textContent=`${ex.sets} Sätze · ${ex.reps} Wiederholungen`;head.append(h,meta);card.append(head);if(ex.note){const n=document.createElement('p');n.className='note';n.textContent=ex.note;card.append(n)}
+ const list=document.createElement('div');list.className='sets';for(let j=0;j<ex.sets;j++){total++;if(s.sets[i][j])done++;const line=document.createElement('div');line.className='set';const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=s.sets[i][j];cb.addEventListener('change',()=>{s.sets[i][j]=cb.checked;save();renderPlan()});const span=document.createElement('span');span.textContent=`Satz ${j+1} · ${ex.reps} Wdh.`;label.append(cb,span);line.append(label);list.append(line)}card.append(list);root.append(card)});
+ $('doneSets').textContent=done;$('allSets').textContent=total;const p=Math.round(done/total*100);$('trainPercent').textContent=p+' %';$('trainBar').style.width=p+'%';
+}
+function berlinDayKey(date){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+ const get=t=>parts.find(p=>p.type===t).value;
+ return `${get('year')}-${get('month')}-${get('day')}`;
+}
+function dateFromKey(key){const [y,m,d]=key.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12))}
+function addDays(key,n){const d=dateFromKey(key);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function mondayKey(key){const d=dateFromKey(key);const day=d.getUTCDay();return addDays(key,-((day+6)%7))}
+function sessionDayKeys(){return new Set((s.sessions||[]).map(x=>berlinDayKey(new Date(x.date))))}
+function weekQualifies(monday,days){
+ const wed=addDays(monday,2),fri=addDays(monday,4),sat=addDays(monday,5),sun=addDays(monday,6);
+ return days.has(monday)&&days.has(wed)&&(days.has(fri)||days.has(sat)||days.has(sun));
+}
+function renderStreak(){
+ const days=sessionDayKeys(),today=berlinDayKey(new Date()),thisMonday=mondayKey(today);
+ const keys={1:thisMonday,3:addDays(thisMonday,2),5:addDays(thisMonday,4),6:addDays(thisMonday,5),0:addDays(thisMonday,6)};
+ document.querySelectorAll('.day-chip').forEach(el=>{
+  const d=Number(el.dataset.day),key=keys[d],done=days.has(key);
+  el.classList.toggle('done',done);el.classList.toggle('pending',!done&&key<today);
+  el.querySelector('span').textContent=done?'Erledigt':(key===today?'Heute':'Offen');
+ });
+ const countDaysInWeek=monday=>[0,1,2,3,4,5,6].filter(offset=>days.has(addDays(monday,offset))).length;
+ const qualifies=monday=>days.has(monday)&&days.has(addDays(monday,2))&&[4,5,6].some(offset=>days.has(addDays(monday,offset)));
+ const stillPossible=monday=>{
+  const elapsed=(dateFromKey(today).getUTCDay()+6)%7;
+  if(elapsed>0&&!days.has(monday))return false;
+  if(elapsed>2&&!days.has(addDays(monday,2)))return false;
+  if(elapsed===6&&!qualifies(monday))return false;
+  return true;
+ };
+ let count=0,cursor=thisMonday;
+ if(stillPossible(cursor)||qualifies(cursor)){
+  count+=countDaysInWeek(cursor);cursor=addDays(cursor,-7);
+  while(qualifies(cursor)){count+=countDaysInWeek(cursor);cursor=addDays(cursor,-7);if(count>10000)break}
+ }else{
+  $('streakCount').textContent='0';
+  $('streakFlame').classList.remove('active');
+  $('streakHint').textContent='Das Wochenziel wurde nicht vollständig erreicht. Deine nächste Streak beginnt mit dem nächsten Training.';
+  return;
+ }
+ $('streakCount').textContent=count;
+ $('streakFlame').classList.toggle('active',count>0);
+ const mon=days.has(thisMonday),wed=days.has(addDays(thisMonday,2)),weekend=[4,5,6].some(offset=>days.has(addDays(thisMonday,offset)));
+ let hint='Ziel: Montag, Mittwoch und zusätzlich Freitag, Samstag oder Sonntag.';
+ if(mon&&wed&&weekend)hint='Wochenziel erreicht. Deine Streak ist für diese Woche gesichert.';
+ else if(mon&&wed)hint='Montag und Mittwoch geschafft. Es fehlt noch ein Training am Freitag, Samstag oder Sonntag.';
+ else if(mon)hint='Montag geschafft. Mittwoch und ein Tag am Wochenende fehlen noch.';
+ else if(wed)hint='Mittwoch geschafft. Montag und ein Tag am Wochenende fehlen noch.';
+ $('streakHint').textContent=hint;
+}
+function render(){ $('date').textContent=dateText();renderPack();renderPlan();renderStreak();$('shakeCheck').checked=!!s.shake; }
+$('toLogin').addEventListener('click',()=>show('loginPage'));$('backPack').addEventListener('click',()=>show('packPage'));
+$('loginBtn').addEventListener('click',()=>{s.active=true;s.warmDone=false;s.shake=false;save();show('trainingPage');toast('Training gestartet. Viel Erfolg!')});
+function startWarm(){if(timer){clearInterval(timer);timer=null}$('warmStart').disabled=true;timer=setInterval(()=>{remaining--;let m=String(Math.floor(remaining/60)).padStart(2,'0'),sec=String(remaining%60).padStart(2,'0');$('warmTimer').textContent=m+':'+sec;if(remaining<=0){clearInterval(timer);timer=null;s.warmDone=true;save();$('warmStart').disabled=false;$('warmStatus').textContent='Aufwärmen abgeschlossen.';toast('10 Minuten Aufwärmen abgeschlossen.')}},1000)}
+$('warmStart').addEventListener('click',()=>{if(remaining===0)remaining=600;startWarm()});
+$('warmReset').addEventListener('click',()=>{if(timer)clearInterval(timer);timer=null;remaining=600;$('warmTimer').textContent='10:00';$('warmStart').disabled=false;$('warmStatus').textContent='Timer zurückgesetzt.';s.warmDone=false;save()});
+$('shakeCheck').addEventListener('change',e=>{s.shake=e.target.checked;save()});
+function logout(){if(timer){clearInterval(timer);timer=null}$('warmStart').disabled=false;const completed=s.sets.flat().filter(Boolean).length;s.sessions.unshift({date:new Date().toISOString(),done:completed,warm:s.warmDone,shake:s.shake});save();$('sessionDone').textContent=completed;$('sessionDate').textContent=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin'}).format(new Date());$('sessionWarm').textContent=s.warmDone?'Ja':'Nein';s.active=false;save();show('goodbyePage')}
+$('logoutBtn').addEventListener('click',logout);$('logoutBtn2').addEventListener('click',logout);
+$('finishBtn').addEventListener('click',()=>{s.pack.forEach(x=>x.done=false);s.sets=plan.map(x=>Array(x.sets).fill(false));s.warmDone=false;s.shake=false;save();render();show('packPage')});
+render();show('packPage');
+if('serviceWorker'in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
